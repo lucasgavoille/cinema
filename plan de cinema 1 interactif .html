@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Mini Cinéma</title>
+
+<style>
+  body {
+    font-family: Arial;
+    text-align: center;
+    background: #111;
+    color: white;
+  }
+
+  .screen {
+    background: #ccc;
+    height: 40px;
+    margin: 20px auto;
+    width: 60%;
+    border-radius: 10px;
+    line-height: 40px;
+    color: black;
+    font-weight: bold;
+  }
+
+  .row {
+    display: flex;
+    justify-content: center;
+  }
+
+  .seat {
+    width: 50px;
+    height: 50px;
+    margin: 10px;
+    background: green;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .seat.taken {
+    background: red;
+  }
+</style>
+</head>
+
+<body>
+
+<h1>🎬 Mon Cinéma</h1>
+
+<div class="screen">ÉCRAN</div>
+
+<div class="row" id="cinema"></div>
+
+<script>
+  const cinema = document.getElementById("cinema");
+
+  for (let i = 1; i <= 6; i++) {
+    const seat = document.createElement("div");
+    seat.classList.add("seat");
+    seat.textContent = i;
+
+    seat.addEventListener("click", () => {
+      if (!seat.classList.contains("taken")) {
+        const name = prompt("Nom de la personne ?");
+        if (name) {
+          seat.textContent = name;
+          seat.classList.add("taken");
+        }
+      } else {
+        seat.textContent = i;
+        seat.classList.remove("taken");
+      }
+    });
+
+    cinema.appendChild(seat);
+  }
+</script>
+
+</body>
+</html>
